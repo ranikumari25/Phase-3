@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>CALCULATOR</h1><br><br>
+
+  <label>Bill Amount:</label><br>
+  <input type="number" id="bill" placeholder="Enter bill amount"><br><br>
+
+  <label>Tip Percentage:</label><br>
+  <input type="number" id="tip" placeholder="Enter tip"><br><br>
+
+  <label>Number of People:</label><br>
+  <input type="number" id="people" placeholder="Enter number of people"><br><br>
+
+  <button onclick="calculateTip()">Calculate</button>
+
+
+  <h3 id="result"></h3>
+
+  </div>
+
+
+</body>
+</html>
+
+
+
+<style>
+
+  body {
+  font-family: Arial;
+  padding: 20px;
+  background-color: cadetblue;
+}
+
+h1{
+  font-size: 30px;
+  font-weight: bolder;
+  padding: 15px;
+  margin: 15px;
+  border-radius: 4px;
+  background-color: lightslategray;
+
+}
+
+.container {
+  width: 700px;
+  margin: 100px auto;
+  text-align: center;
+  background: white;
+  padding: 60px;
+  border-radius: 25px;
+  background: #f2f5f9;
+
+}
+
+input {
+    padding: 15px;
+    width: 70%;
+    border-radius: 10px;
+}
+
+label {
+   font-size: 25px;
+   font-weight: bold;
+}
+
+
+button {
+  padding: 8px 15px;
+  cursor: pointer;
+  background-color: green;
+  font-size: 15px;
+}
+
+</style>
+
+<script>
+function calculateTip() {
+    let bill = document.getElementById("bill").value;
+    let tipPercent = document.getElementById("tip").value;
+    let people = document.getElementById("people").value;
+
+  
+    bill = Number(bill);
+    tipPercent = Number(tipPercent);
+    people = Number(people);
+
+  
+    if (bill <= 0 || tipPercent <= 0 || people <= 0) {
+        document.getElementById("result").innerText = "Please enter valid values!";
+        return;
+    }
+
+    let tipAmount = (bill * tipPercent)/100
+
+    let total = bill + tipAmount;
+
+    let tipPerPerson = tipAmount / people;
+    let totalPerPerson = total / people;
+
+  
+    document.getElementById("result").innerText =
+        "Tip per person: RS" + tipPerPerson +
+        "inTotal per person: RS" + totalPerPerson;
+
+  }
+  </script>
+
+
+

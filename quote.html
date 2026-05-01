@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote</title>
+</head>
+<body>
+
+    <div id="container">
+    <h1>Quote of the day</h1>
+
+    <p id="Quote"></p>
+
+    <button onclick="generatequote()"> Get Quote </button>
+
+    
+
+</div>
+
+
+
+
+
+<style>
+
+  body {
+  font-family: Arial;
+  padding: 20px;
+  background-color: cadetblue;
+}
+
+h1{
+  font-size: 60px;
+  font-weight: bolder;
+  color:brown ;
+
+}
+
+#container {
+  width: 400px;
+  margin: 100px auto;
+  text-align: center;
+  background: white;
+  padding: 50px;
+  border-radius: 25px;
+  background: #f2f5f9;
+
+}
+
+#Quote{
+    font-size: 30px;
+    font-weight: bolder;
+
+}
+
+button {
+  padding: 20px;
+  cursor: pointer;
+  background-color: green;
+  font-size: 15px;
+  border-radius: 18px;
+}
+
+
+</style>
+
+
+
+<script>
+ 
+ let quotes = [
+    "Believe in yourself.",
+    "Never give up.",
+    "Work hard, stay humble.",
+    "Success is a journey, not a destination.",
+    "Dream big and dare to fail."
+ ];
+
+
+ function generatequote(){
+   let randomIndex = Math.floor(Math.random() * quotes.length);
+    let randomQuote = quotes[randomIndex];
+    document.getElementById("Quote").innerText = randomQuote;
+
+ }
+
+
+
+
+</script>
+
+
+</body>
+</html>

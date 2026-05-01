@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<div id="box">
+
+    <h1>Change the background color</h1>
+
+
+<button class="white" onclick="changeColor('white')">White</button>
+<button class="brown" onclick="changeColor('brown')">Brown</button>
+<button class="grey" onclick="changeColor('grey')">Grey</button>
+<button class="pink" onclick="changeColor('pink')">pink</button>
+
+</div>
+
+<style>
+
+
+
+#box{
+    width: 300px;
+    margin: 100px auto;
+    padding: 100px;
+    display: block;
+    border-radius: 10px;
+    background-color: aquamarine;
+}
+
+
+
+button {
+      padding: 15px;
+      margin: 10px;
+      cursor: pointer;
+      font-size: 30px;
+      background:grey;
+      color: white;
+      display: inline-block;
+    }
+
+    button:hover {
+      background:palevioletred;
+    
+    }
+
+
+
+</style>
+
+
+
+
+<script>
+function changeColor(color){
+    document.body.style.backgroundColor = color;
+}
+
+
+
+</script>
+
+</body>
+</html>

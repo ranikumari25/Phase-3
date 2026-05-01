@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do List</title>
+
+  <style>
+    body {
+        font-family: Arial;
+        background: grey;
+    }
+
+    .container {
+        width: 600px;
+        margin: 150px auto;
+        text-align: center;
+        background: white;
+        padding: 40px;
+        border-radius: 25px;
+    }
+
+    input {
+        padding: 15px;
+        width: 70%;
+        border-radius: 10px;
+    }
+
+    button {
+        padding: 15px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    li {
+        list-style: none;
+        padding: 10px;
+        margin-top: 10px;
+        background: #e6e6e6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 10px;
+    }
+
+    .completed {
+        text-decoration: line-through;
+        color: gray;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h2>My To-Do List</h2>
+
+  <input type="text" id="taskInput" placeholder="Enter task">
+  <button onclick="addTask()">Add</button>
+
+  <ul id="taskList"></ul>
+</div>
+
+<script>
+function addTask() {
+    let taskText = document.getElementById("taskInput").value;
+
+    if (taskText === "") {
+        alert("Please enter task");
+        return;
+    }
+
+    let li = document.createElement("li");
+
+    li.innerHTML = `
+        <span onclick="toggleTask(this)">${taskText}</span>
+        <button onclick="deleteTask(this)">Delete</button>
+    `;
+
+    document.getElementById("taskList").appendChild(li);
+
+    document.getElementById("taskInput").value = "";
+}
+
+function deleteTask(button) {
+    button.parentElement.remove();
+}
+
+function toggleTask(element) {
+    element.classList.toggle("completed");
+}
+</script>
+
+</body>
+</html>
